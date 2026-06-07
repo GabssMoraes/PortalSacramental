@@ -1,0 +1,108 @@
+.card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  overflow: hidden;
+  text-align: left;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1.5rem 1rem;
+}
+
+.titleArea {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cardSubtitle {
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+}
+
+.cardBody {
+  padding: 1.5rem;
+}
+
+/* Variante Igreja: Azul Escuro com letras brancas/douradas de Alto Contraste */
+.igreja {
+  background: linear-gradient(135deg, #0a1e3f 0%, #122e54 100%);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  box-shadow: var(--shadow-md), var(--shadow-gold);
+  color: #ffffff;
+
+  /* Redefinição de variáveis locais para alto contraste dentro do card */
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.85);
+  --text-light: rgba(255, 255, 255, 0.65);
+  --border-color: rgba(197, 160, 89, 0.35);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --bg-color: rgba(0, 0, 0, 0.18);
+  --primary-bg: rgba(255, 255, 255, 0.06);
+  --primary: #ffffff;
+  --primary-light: var(--accent);
+  --accent-light: rgba(255, 255, 255, 0.05);
+}
+
+.igreja .cardTitle {
+  color: #ffffff; /* Letras brancas para legibilidade excelente */
+  font-family: var(--font-sans);
+}
+
+.igreja .cardSubtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.igreja .cardIcon {
+  color: var(--accent); /* Ícone dourado */
+}
+
+/* Variante Pergaminho: Fundo creme, letras em azul escuro para estilo folheto oficial */
+.pergaminho {
+  background-color: var(--accent-light);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+.pergaminho .cardTitle {
+  color: var(--primary);
+  font-family: var(--font-serif);
+}
+
+.pergaminho .cardSubtitle {
+  color: var(--text-muted);
+}
+
+.pergaminho .cardIcon {
+  color: var(--primary-light);
+}
+
+@media (max-width: 640px) {
+  .cardHeader {
+    padding: 1.25rem 1rem 0.75rem;
+  }
+  .cardBody {
+    padding: 1rem;
+  }
+}

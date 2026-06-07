@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* Cores - Tema Claro (Padrão) */
+  --primary: #0f2d59;          /* Deep Navy (SUD inspired) */
+  --primary-light: #1e4b8a;    /* Royal Slate Blue */
+  --primary-bg: #f0f4fa;       /* Soft Ice Blue Background */
+  --accent: #c5a059;           /* Soft Muted Gold */
+  --accent-hover: #b38e47;     /* Darker Gold */
+  --accent-light: #fdfaf4;     /* Very Light Warm Gold Cream */
+  
+  --bg-color: #f4f6f9;         /* Cinza bem clarinho quase branco */
+  --card-bg: #ffffff;
+  --text-main: #0f172a;        /* Slate 900 para alto contraste */
+  --text-muted: #334155;       /* Slate 700 */
+  --text-light: #64748b;       /* Slate 500 */
+  --border-color: #cbd5e1;     /* Slate 300 */
+  --success: #10b981;          /* Emerald 500 */
+  --danger: #ef4444;           /* Red 500 */
+  --warning: #f59e0b;          /* Amber 500 */
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-gold: 0 4px 14px 0 rgba(197, 160, 89, 0.15);
+  
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+  
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #0f2d59;          /* Manter Deep Navy */
+    --primary-light: #1e4b8a;
+    --primary-bg: #f0f4fa;
+    
+    --bg-color: #f4f6f9;         /* Sempre cinza claro quase branco para fundo */
+    --card-bg: #ffffff;          /* Cards claros por padrão */
+    --text-main: #0f172a;        /* Letras escuras no fundo claro */
+    --text-muted: #334155;
+    --text-light: #64748b;
+    --border-color: #cbd5e1;
+    --accent-light: #fdfaf4;     /* Pergaminho claro */
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* Reset Global */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Animações e Transições */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-light);
+}
